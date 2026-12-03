@@ -40,7 +40,7 @@ async def apagar():
 
 
 @app.get("/aumentarTemp")
-async def aumentar(name: str, value: bool):
+async def aumentar():
     settings.aumentar = True
     return { "SUCESS": True }
 
