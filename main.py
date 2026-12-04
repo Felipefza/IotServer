@@ -35,7 +35,7 @@ async def encender():
 
 @app.get("/apagar")
 async def apagar():
-    settings.encendido = True
+    settings.encendido = False
     return { "SUCESS": True }
 
 
