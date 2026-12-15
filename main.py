@@ -58,7 +58,7 @@ async def parar():
     return { "SUCESS": True }
 
 
-@app.get("temp/")
+@app.get("/temp")
 async def cambiar_temp(temp: float = 24.0):
     settings.temp = temp
     return { "SUCESS": True }
