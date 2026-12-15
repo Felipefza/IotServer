@@ -65,19 +65,8 @@ async def cambiar_temp(temp: float = 24.0):
 
 
 if __name__ == "__main__":
-    port: int | str | None = os.environ.get("port")
+    uvicorn.run("main:app", host="0.0.0.0", port=10000, log_level="info")
 
-    try:
-        assert port
-        port = int(port)
-
-        uvicorn.run("main:app", host="0.0.0.0", port=port, log_level="info")
-
-    except ValueError as e:
-        print(f"VARIABLE PORT NO ES UN NUMERO: {e}")
-
-    except AssertionError as e:
-        print(f"VARIABLE PORT NO ESTÁ DECLARADA: {e}")
 
 
 
