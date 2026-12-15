@@ -58,8 +58,26 @@ async def parar():
     return { "SUCESS": True }
 
 
+@app.get("/parar/")
+async def cambiar_temp(temp: float = 24.0):
+    settings.temp = temp
+    return { "SUCESS": True }
+
+
 if __name__ == "__main__":
-    uvicorn.run("main:app", host="0.0.0.0", port=os.environ.get("PORT"), log_level="info")
+    port: int | str | None = os.environ.get("port")
+
+    try:
+        assert port
+        port = int(port)
+
+        uvicorn.run("main:app", host="0.0.0.0", port=port, log_level="info")
+
+    except ValueError as e:
+        print(f"VARIABLE PORT NO ES UN NUMERO: {e}")
+
+    except AssertionError as e:
+        print(f"VARIABLE PORT NO ESTÁ DECLARADA: {e}")
 
 
 
